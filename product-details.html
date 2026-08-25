@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Product Details | ShopEase</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <style>
+
+        /* =========================================
+           PRODUCT DETAILS PAGE
+        ========================================= */
+
+        .details-page {
+            background: #fafafa;
+            min-height: 100vh;
+        }
+
+        .details-main {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 55px 6% 90px;
+        }
+
+        .details-breadcrumb {
+            margin-bottom: 28px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .details-breadcrumb a {
+            color: #555;
+        }
+
+        .details-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        .details-image {
+            height: 570px;
+            background: #f5f5f5;
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .details-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .details-info {
+            padding: 20px 10px;
+        }
+
+        .details-category {
+            color: #e63946;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .details-info h1 {
+            font-size: clamp(30px, 4vw, 46px);
+            line-height: 1.1;
+            margin: 0 0 14px;
+            letter-spacing: -1.5px;
+        }
+
+        .details-rating {
+            color: #f0a500;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .details-rating span {
+            color: #666;
+            margin-left: 7px;
+        }
+
+        .details-price {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .details-price strong {
+            font-size: 27px;
+        }
+
+        .details-price del {
+            color: #999;
+            font-size: 14px;
+        }
+
+        .details-description {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.8;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .choice-section {
+            padding-top: 23px;
+        }
+
+        .choice-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .choice-heading strong {
+            font-size: 12px;
+        }
+
+        .choice-heading span {
+            color: #e63946;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .size-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .size-option {
+            min-width: 48px;
+            height: 42px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: .2s ease;
+        }
+
+        .size-option:hover {
+            border-color: #111;
+        }
+
+        .size-option.selected {
+            background: #111;
+            color: #fff;
+            border-color: #111;
+        }
+
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .color-option {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            outline: 1px solid #ddd;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .color-option.selected {
+            outline: 2px solid #111;
+            outline-offset: 2px;
+        }
+
+        .color-option.black {
+            background: #111;
+        }
+
+        .color-option.white {
+            background: #f5f5f5;
+        }
+
+        .color-option.blue {
+            background: #1d4ed8;
+        }
+
+        .color-option.red {
+            background: #d62828;
+        }
+
+        .color-option.brown {
+            background: #7b4b2a;
+        }
+
+        .selected-color-name {
+            font-size: 11px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .details-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .details-add-cart,
+        .details-buy-now {
+            height: 50px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .details-add-cart {
+            flex: 1;
+            background: #111;
+            color: #fff;
+            border: 1px solid #111;
+        }
+
+        .details-add-cart:hover {
+            background: #e63946;
+            border-color: #e63946;
+        }
+
+        .details-buy-now {
+            width: 145px;
+            background: #fff;
+            color: #111;
+            border: 1px solid #111;
+        }
+
+        .details-buy-now:hover {
+            background: #111;
+            color: #fff;
+        }
+
+        .details-error {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .details-error h1 {
+            margin-bottom: 10px;
+        }
+
+        .details-error a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #111;
+            color: #fff;
+            padding: 13px 22px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .details-toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 1000;
+            background: #111;
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 5px;
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: .25s ease;
+        }
+
+        .details-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 850px) {
+
+            .details-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 20px;
+            }
+
+            .details-image {
+                height: 450px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .details-main {
+                padding: 35px 5% 60px;
+            }
+
+            .details-image {
+                height: 350px;
+            }
+
+            .details-actions {
+                flex-direction: column;
+            }
+
+            .details-buy-now {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="details-page">
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            Shop<span>Ease</span>
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Shop
+            </a>
+
+            <a href="#">
+                Men
+            </a>
+
+            <a href="#">
+                Women
+            </a>
+
+            <a href="#">
+                Accessories
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a
+                href="cart.html"
+                class="icon-button"
+            >
+                🛒
+            </a>
+
+            <a
+                href="login.html"
+                class="login-link"
+            >
+                Login
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main
+        id="detailsContent"
+        class="details-main"
+    >
+    </main>
+
+
+    <div
+        id="detailsToast"
+        class="details-toast"
+    >
+        Added to cart
+    </div>
+
+
+    <script>
+
+    // =========================================
+    // SHOP EASE - PRODUCT DETAILS
+    // Connected to Spring Boot API
+    // =========================================
+
+    const API_URL = "http://localhost:8090/api/products";
+
+
+    // =========================================
+    // GET PRODUCT ID FROM URL
+    // Example:
+    // product-details.html?id=1
+    // =========================================
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    const productId = params.get("id");
+
+    const detailsContent =
+        document.getElementById("detailsContent");
+
+
+    // =========================================
+    // PRICE FORMAT
+    // =========================================
+
+    function formatPrice(price) {
+
+        return "₹" +
+            Number(price).toLocaleString("en-IN");
+
+    }
+
+
+    // =========================================
+    // SHOW ERROR
+    // =========================================
+
+    function showError(message) {
+
+        detailsContent.innerHTML = `
+
+            <div class="details-error">
+
+                <h1>
+                    Product Not Found
+                </h1>
+
+                <p>
+                    ${message}
+                </p>
+
+                <a href="products.html">
+                    Back To Shop
+                </a>
+
+            </div>
+
+        `;
+
+    }
+
+
+    // =========================================
+    // GET DEFAULT SIZES
+    // =========================================
+
+    function getSizes(product) {
+
+        const category =
+            String(product.category || "").toLowerCase();
+
+        if (category.includes("shoe")) {
+
+            return ["7", "8", "9", "10", "11"];
+
+        }
+
+        return ["Standard"];
+
+    }
+
+
+    // =========================================
+    // GET DEFAULT COLORS
+    // =========================================
+
+    function getColors(product) {
+
+        const category =
+            String(product.category || "").toLowerCase();
+
+        if (category.includes("shoe")) {
+
+            return [
+                {
+                    name: "White",
+                    className: "white"
+                },
+                {
+                    name: "Black",
+                    className: "black"
+                },
+                {
+                    name: "Red",
+                    className: "red"
+                }
+            ];
+
+        }
+
+        if (category.includes("bag")) {
+
+            return [
+                {
+                    name: "Black",
+                    className: "black"
+                },
+                {
+                    name: "Brown",
+                    className: "brown"
+                }
+            ];
+
+        }
+
+        if (
+            category.includes("watch") ||
+            category.includes("electronic")
+        ) {
+
+            return [
+                {
+                    name: "Black",
+                    className: "black"
+                },
+                {
+                    name: "White",
+                    className: "white"
+                }
+            ];
+
+        }
+
+        return [
+            {
+                name: "Black",
+                className: "black"
+            },
+            {
+                name: "White",
+                className: "white"
+            }
+        ];
+
+    }
+
+
+    // =========================================
+    // LOAD PRODUCT FROM SPRING BOOT
+    // =========================================
+
+    async function loadProduct() {
+
+        if (!productId) {
+
+            showError(
+                "No product ID was provided."
+            );
+
+            return;
+
+        }
+
+
+        try {
+
+            detailsContent.innerHTML = `
+
+                <div style="
+                    text-align:center;
+                    padding:100px 20px;
+                    font-size:14px;
+                ">
+                    Loading product...
+                </div>
+
+            `;
+
+
+            const response =
+                await fetch(
+                    `${API_URL}/${productId}`
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Product not found"
+                );
+
+            }
+
+
+            const product =
+                await response.json();
+
+
+            renderProduct(product);
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Product loading error:",
+                error
+            );
+
+            showError(
+                "Unable to load this product. Please try again."
+            );
+
+        }
+
+    }
+
+
+    // =========================================
+    // RENDER PRODUCT
+    // =========================================
+
+    function renderProduct(product) {
+
+        const sizes =
+            getSizes(product);
+
+        const colors =
+            getColors(product);
+
+
+        detailsContent.innerHTML = `
+
+            <div class="details-breadcrumb">
+
+                <a href="products.html">
+                    Shop
+                </a>
+
+                &nbsp; / &nbsp;
+
+                ${product.category || "Product"}
+
+            </div>
+
+
+            <section class="details-layout">
+
+
+                <!-- PRODUCT IMAGE -->
+
+                <div class="details-image">
+
+                    <img
+                        src="${product.image || ""}"
+                        alt="${product.name || "Product"}"
+                        onerror="
+                            this.src='images/shoe.jpg';
+                        "
+                    >
+
+                </div>
+
+
+                <!-- PRODUCT INFORMATION -->
+
+                <div class="details-info">
+
+
+                    <p class="details-category">
+
+                        ${product.category || "PRODUCT"}
+
+                    </p>
+
+
+                    <h1>
+
+                        ${product.name}
+
+                    </h1>
+
+
+                    <div class="details-rating">
+
+                        ★★★★★
+
+                        <span>
+                            Product Rating
+                        </span>
+
+                    </div>
+
+
+                    <div class="details-price">
+
+                        <strong>
+
+                            ${formatPrice(product.price)}
+
+                        </strong>
+
+
+                        ${
+                            product.originalPrice
+                                ? `
+                                    <del>
+                                        ${formatPrice(
+                                            product.originalPrice
+                                        )}
+                                    </del>
+                                `
+                                : ""
+                        }
+
+                    </div>
+
+
+                    <p class="details-description">
+
+                        ${
+                            product.description ||
+                            "Premium quality product designed for everyday use."
+                        }
+
+                    </p>
+
+
+                    <!-- SIZE -->
+
+                    <div class="choice-section">
+
+                        <div class="choice-heading">
+
+                            <strong>
+                                SIZE
+                            </strong>
+
+                            <span id="sizeError"></span>
+
+                        </div>
+
+
+                        <div
+                            class="size-options"
+                            id="sizeOptions"
+                        >
+                        </div>
+
+                    </div>
+
+
+                    <!-- COLOR -->
+
+                    <div class="choice-section">
+
+                        <div class="choice-heading">
+
+                            <strong>
+                                COLOR
+                            </strong>
+
+                            <span id="colorError"></span>
+
+                        </div>
+
+
+                        <div
+                            class="color-options"
+                            id="colorOptions"
+                        >
+                        </div>
+
+
+                        <p
+                            class="selected-color-name"
+                            id="selectedColorName"
+                        >
+                            Select a color
+                        </p>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="details-actions">
+
+                        <button
+                            type="button"
+                            class="details-add-cart"
+                            id="addToCart"
+                        >
+                            Add To Cart
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="details-buy-now"
+                            id="buyNow"
+                        >
+                            Buy Now
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        `;
+
+
+        // =====================================
+        // STATE
+        // =====================================
+
+        let selectedSize = null;
+
+        let selectedColor = null;
+
+
+        // =====================================
+        // SIZE BUTTONS
+        // =====================================
+
+        const sizeOptions =
+            document.getElementById(
+                "sizeOptions"
+            );
+
+
+        sizes.forEach(size => {
+
+            const button =
+                document.createElement("button");
+
+
+            button.type = "button";
+
+            button.className =
+                "size-option";
+
+            button.textContent =
+                size;
+
+
+            button.addEventListener(
+                "click",
+                function() {
+
+                    selectedSize =
+                        size;
+
+
+                    document
+                        .querySelectorAll(
+                            ".size-option"
+                        )
+                        .forEach(item => {
+
+                            item.classList.remove(
+                                "selected"
+                            );
+
+                        });
+
+
+                    button.classList.add(
+                        "selected"
+                    );
+
+
+                    document.getElementById(
+                        "sizeError"
+                    ).textContent = "";
+
+                }
+            );
+
+
+            sizeOptions.appendChild(
+                button
+            );
+
+        });
+
+
+        // =====================================
+        // COLOR BUTTONS
+        // =====================================
+
+        const colorOptions =
+            document.getElementById(
+                "colorOptions"
+            );
+
+
+        const selectedColorName =
+            document.getElementById(
+                "selectedColorName"
+            );
+
+
+        colors.forEach(color => {
+
+            const button =
+                document.createElement("button");
+
+
+            button.type = "button";
+
+
+            button.className =
+                "color-option " +
+                color.className;
+
+
+            button.title =
+                color.name;
+
+
+            button.setAttribute(
+                "aria-label",
+                color.name
+            );
+
+
+            button.addEventListener(
+                "click",
+                function() {
+
+                    selectedColor =
+                        color.name;
+
+
+                    document
+                        .querySelectorAll(
+                            ".color-option"
+                        )
+                        .forEach(item => {
+
+                            item.classList.remove(
+                                "selected"
+                            );
+
+                        });
+
+
+                    button.classList.add(
+                        "selected"
+                    );
+
+
+                    selectedColorName.textContent =
+                        "Selected: " +
+                        color.name;
+
+
+                    document.getElementById(
+                        "colorError"
+                    ).textContent = "";
+
+                }
+            );
+
+
+            colorOptions.appendChild(
+                button
+            );
+
+        });
+
+
+        // =====================================
+        // CART
+               // =========================================
+        // CART - SPRING BOOT BACKEND
+        // =========================================
+
+        const CART_API_URL = "http://localhost:8090/api/cart";
+
+
+        // =========================================
+        // ADD PRODUCT TO CART
+        // =========================================
+
+        async function addSelectedProduct() {
+
+            // -------------------------------
+            // VALIDATE SIZE
+            // -------------------------------
+
+            if (!selectedSize) {
+
+                document.getElementById("sizeError").textContent =
+                    "Select a size";
+
+                return false;
+            }
+
+
+            // -------------------------------
+            // VALIDATE COLOR
+            // -------------------------------
+
+            if (!selectedColor) {
+
+                document.getElementById("colorError").textContent =
+                    "Select a color";
+
+                return false;
+            }
+
+
+            // -------------------------------
+            // CREATE CART ITEM
+            // -------------------------------
+
+            const cartItem = {
+
+                productId: Number(product.id),
+
+                name: product.name,
+
+                price: Number(product.price),
+
+                image: product.image,
+
+                quantity: 1,
+
+                size: selectedSize,
+
+                color: selectedColor
+            };
+
+
+            try {
+
+                // -------------------------------
+                // SEND TO SPRING BOOT
+                // -------------------------------
+
+                const response = await fetch(
+                    CART_API_URL,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(cartItem)
+                    }
+                );
+
+
+                // -------------------------------
+                // CHECK RESPONSE
+                // -------------------------------
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Failed to add product to cart"
+                    );
+                }
+
+
+                const savedItem =
+                    await response.json();
+
+                console.log(
+                    "Added to cart:",
+                    savedItem
+                );
+
+
+                return true;
+
+            } catch (error) {
+
+                console.error(
+                    "Add to cart error:",
+                    error
+                );
+
+
+                showToast(
+                    "Unable to add product to cart"
+                );
+
+
+                return false;
+            }
+        }
+
+
+        // =========================================
+        // TOAST
+        // =========================================
+
+        const toast =
+            document.getElementById("detailsToast");
+
+
+        function showToast(message) {
+
+            toast.textContent = message;
+
+            toast.classList.add("show");
+
+
+            setTimeout(
+                function() {
+
+                    toast.classList.remove("show");
+
+                },
+                1800
+            );
+        }
+
+
+        // =========================================
+        // ADD TO CART BUTTON
+        // =========================================
+
+        document
+            .getElementById("addToCart")
+            .addEventListener(
+                "click",
+                async function() {
+
+                    const added =
+                        await addSelectedProduct();
+
+
+                    if (added) {
+
+                        showToast(
+                            product.name +
+                            " added to cart"
+                        );
+                    }
+
+                }
+            );
+
+
+        // =========================================
+        // BUY NOW
+        // =========================================
+
+                document
+            .getElementById("buyNow")
+            .addEventListener(
+                "click",
+                async function() {
+
+                    const added =
+                        await addSelectedProduct();
+
+                    if (added) {
+
+                        window.location.href =
+                            "cart.html";
+                    }
+
+                }
+            );
+
+
+        // =========================================
+        // CLOSE renderProduct()
+        // =========================================
+
+    }
+
+
+    // =========================================
+    // START
+    // =========================================
+
+    loadProduct();

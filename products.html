@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+
+        name="viewport"
+
+        content="width=device-width, initial-scale=1.0"
+
+    >
+
+    <title>Shop | ShopEase</title>
+
+    <link
+
+        rel="stylesheet"
+
+        href="style.css"
+
+    >
+
+    <style>
+
+        /* =========================================
+
+           SHOP PAGE - SELF CONTAINED STYLES
+
+           These styles keep this page independent
+
+           from the old Products-page CSS/JS.
+
+        ========================================= */
+
+        .shop-page {
+
+            background: #fafafa;
+
+            min-height: 100vh;
+
+        }
+
+        .shop-page .shop-hero {
+
+            padding: 65px 6% 55px;
+
+            text-align: center;
+
+            background:
+
+                linear-gradient(135deg, #f7f7f7, #ffffff);
+
+            border-bottom: 1px solid #eee;
+
+        }
+
+        .shop-page .shop-hero-label {
+
+            color: #e63946;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 12px;
+
+        }
+
+        .shop-page .shop-hero h1 {
+
+            font-size: clamp(36px, 5vw, 56px);
+
+            margin: 0 0 12px;
+
+            letter-spacing: -2px;
+
+        }
+
+        .shop-page .shop-hero p {
+
+            color: #777;
+
+            font-size: 14px;
+
+            margin: 0 auto;
+
+            max-width: 600px;
+
+            line-height: 1.7;
+
+        }
+
+        .shop-page .shop-toolbar {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 28px 6% 0;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+        .shop-page .product-count {
+
+            color: #777;
+
+            font-size: 13px;
+
+        }
+
+        .shop-page .product-count strong {
+
+            color: #111;
+
+        }
+
+        .shop-page .shop-tools {
+
+            display: flex;
+
+            gap: 12px;
+
+            align-items: center;
+
+        }
+
+        .shop-page .shop-search,
+
+        .shop-page .shop-sort {
+
+            height: 44px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 5px;
+
+            background: #fff;
+
+            padding: 0 14px;
+
+            font-size: 13px;
+
+            outline: none;
+
+        }
+
+        .shop-page .shop-search {
+
+            width: 270px;
+
+        }
+
+        .shop-page .shop-search:focus,
+
+        .shop-page .shop-sort:focus {
+
+            border-color: #111;
+
+        }
+
+        .shop-page .shop-main {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 30px 6% 80px;
+
+            display: grid;
+
+            grid-template-columns: 220px 1fr;
+
+            gap: 35px;
+
+            align-items: start;
+
+        }
+
+        .shop-page .filters {
+
+            background: #fff;
+
+            border: 1px solid #eee;
+
+            border-radius: 8px;
+
+            padding: 24px;
+
+            position: sticky;
+
+            top: 90px;
+
+        }
+
+        .shop-page .filters h2 {
+
+            font-size: 20px;
+
+            margin: 0 0 20px;
+
+        }
+
+        .shop-page .filter-group {
+
+            border-top: 1px solid #eee;
+
+            padding-top: 20px;
+
+            margin-top: 20px;
+
+        }
+
+        .shop-page .filter-group h3 {
+
+            font-size: 13px;
+
+            margin: 0 0 14px;
+
+        }
+
+        .shop-page .filter-option {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin: 11px 0;
+
+            color: #666;
+
+            font-size: 12px;
+
+            cursor: pointer;
+
+        }
+
+        .shop-page .filter-option input {
+
+            accent-color: #111;
+
+        }
+
+        .shop-page .clear-filters {
+
+            border: none;
+
+            background: none;
+
+            color: #e63946;
+
+            font-size: 11px;
+
+            cursor: pointer;
+
+            padding: 0;
+
+        }
+
+        .shop-page .products-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 24px;
+
+        }
+
+        .shop-page .product-card {
+
+            background: #fff;
+
+            border: 1px solid #eee;
+
+            border-radius: 8px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            transition:
+
+                transform .25s ease,
+
+                box-shadow .25s ease;
+
+        }
+
+        .shop-page .product-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 14px 35px rgba(0, 0, 0, .08);
+
+        }
+
+        .shop-page .product-image-wrap {
+
+            height: 300px;
+
+            background: #f4f4f4;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+        .shop-page .product-image-wrap img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform .45s ease;
+
+        }
+
+        .shop-page .product-card:hover .product-image-wrap img {
+
+            transform: scale(1.05);
+
+        }
+
+        .shop-page .sale-badge {
+
+            position: absolute;
+
+            top: 14px;
+
+            left: 14px;
+
+            z-index: 2;
+
+            background: #111;
+
+            color: #fff;
+
+            padding: 6px 9px;
+
+            border-radius: 3px;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+        }
+
+        .shop-page .wishlist-button {
+
+            position: absolute;
+
+            top: 12px;
+
+            right: 12px;
+
+            z-index: 2;
+
+            width: 34px;
+
+            height: 34px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,.95);
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            transition: transform .2s ease;
+
+        }
+
+        .shop-page .wishlist-button:hover {
+
+            transform: scale(1.08);
+
+        }
+
+        .shop-page .wishlist-button.selected {
+
+            color: #e63946;
+
+        }
+
+        .shop-page .product-info {
+
+            padding: 19px;
+
+        }
+
+        .shop-page .product-category {
+
+            color: #999;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 7px;
+
+        }
+
+        .shop-page .product-name {
+
+            font-size: 17px;
+
+            margin: 0 0 10px;
+
+        }
+
+        .shop-page .product-rating {
+
+            color: #f0a500;
+
+            font-size: 12px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .shop-page .product-rating span {
+
+            color: #555;
+
+            margin-left: 5px;
+
+        }
+
+        .shop-page .product-price {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            margin-bottom: 15px;
+
+        }
+
+        .shop-page .product-price strong {
+
+            font-size: 17px;
+
+        }
+
+        .shop-page .product-price del {
+
+            color: #999;
+
+            font-size: 12px;
+
+        }
+
+        .shop-page .add-cart-button {
+
+            width: 100%;
+
+            height: 43px;
+
+            border: 1px solid #111;
+
+            border-radius: 4px;
+
+            background: #111;
+
+            color: #fff;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+
+background .25s ease,
+
+                transform .25s ease;
+
+        }
+
+        .shop-page .add-cart-button:hover {
+
+            background: #e63946;
+
+            border-color: #e63946;
+
+            transform: translateY(-1px);
+
+        }
+
+        .shop-page .add-cart-button.added {
+
+            background: #2d8a4e;
+
+            border-color: #2d8a4e;
+
+        }
+
+        .shop-page .empty-products {
+
+            grid-column: 1 / -1;
+
+            text-align: center;
+
+            padding: 80px 20px;
+
+            color: #777;
+
+        }
+
+        .shop-page .empty-products h2 {
+
+            color: #111;
+
+            margin-bottom: 8px;
+
+        }
+
+        .shop-page .cart-link {
+
+            position: relative;
+
+        }
+
+        .shop-page .cart-count {
+
+            position: absolute;
+
+            top: -7px;
+
+            right: -9px;
+
+            min-width: 18px;
+
+            height: 18px;
+
+            padding: 0 4px;
+
+            border-radius: 20px;
+
+            background: #e63946;
+
+            color: #fff;
+
+            font-size: 9px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: 700;
+
+        }
+
+        .shop-page .toast {
+
+            position: fixed;
+
+            right: 25px;
+
+            bottom: 25px;
+
+            z-index: 1000;
+
+            background: #111;
+
+            color: #fff;
+
+            padding: 14px 18px;
+
+            border-radius: 5px;
+
+            font-size: 12px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,.2);
+
+            transform: translateY(20px);
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            transition: all .25s ease;
+
+        }
+
+        .shop-page .toast.show {
+
+            transform: translateY(0);
+
+            opacity: 1;
+
+        }
+
+        @media (max-width: 1100px) {
+
+            .shop-page .products-grid {
+
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            }
+
+            .shop-page .shop-main {
+
+                grid-template-columns: 190px 1fr;
+
+            }
+
+        }
+
+        @media (max-width: 800px) {
+
+            .shop-page .shop-toolbar {
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+            }
+
+            .shop-page .shop-tools {
+
+                width: 100%;
+
+            }
+
+            .shop-page .shop-search,
+
+            .shop-page .shop-sort {
+
+                flex: 1;
+
+                width: auto;
+
+            }
+
+            .shop-page .shop-main {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .shop-page .filters {
+
+                position: static;
+
+            }
+
+            .shop-page .products-grid {
+
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            }
+
+        }
+
+        @media (max-width: 550px) {
+
+            .shop-page .products-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .shop-page .product-image-wrap {
+
+                height: 330px;
+
+            }
+
+            .shop-page .shop-tools {
+
+                flex-direction: column;
+
+            }
+
+            .shop-page .shop-search,
+
+            .shop-page .shop-sort {
+
+                width: 100%;
+
+                flex: none;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body class="shop-page">
+
+
+
+    <!-- =========================================
+
+         ANNOUNCEMENT
+
+    ========================================== -->
+
+    <div class="announcement">
+
+        <p>🔥 Summer Sale — Up to 50% Off</p>
+
+        <a href="products.html">
+
+            Shop Now →
+
+        </a>
+
+    </div>
+
+
+
+    <!-- =========================================
+
+         NAVBAR
+
+    ========================================== -->
+
+    <header class="navbar">
+
+        <a
+
+            href="index.html"
+
+            class="logo"
+
+        >
+
+            Shop<span>Ease</span>
+
+        </a>
+
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+
+                Home
+
+            </a>
+
+            <a
+
+                href="products.html"
+
+                class="active"
+
+            >
+
+                Shop
+
+            </a>
+
+            <a href="#">
+
+                Men
+
+            </a>
+
+            <a href="#">
+
+                Women
+
+            </a>
+
+            <a href="#">
+
+                Accessories
+
+            </a>
+
+        </nav>
+
+
+
+        <div class="nav-actions">
+
+            <button
+
+                class="icon-button"
+
+                type="button"
+
+                id="searchFocusButton"
+
+                aria-label="Search"
+
+            >
+
+                🔍
+
+            </button>
+
+
+
+            <button
+
+                class="icon-button"
+
+                type="button"
+
+                aria-label="Wishlist"
+
+                id="navWishlist"
+
+            >
+
+                ♡
+
+            </button>
+
+
+
+            <a
+
+                href="cart.html"
+
+                class="icon-button cart-icon cart-link"
+
+                aria-label="Shopping cart"
+
+            >
+
+                🛒
+
+                <span
+
+                    id="cartCount"
+
+                    class="cart-count"
+
+                >
+
+                    0
+
+                </span>
+
+            </a>
+
+
+
+            <a
+
+                href="login.html"
+
+                class="login-link"
+
+            >
+
+                Login
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+
+         HERO
+
+    ========================================== -->
+
+    <section class="shop-hero">
+
+        <p class="shop-hero-label">
+
+            SHOP THE COLLECTION
+
+        </p>
+
+        <h1>
+
+            Find Your Style
+
+        </h1>
+
+        <p>
+
+            Discover carefully selected fashion,
+
+            accessories and technology for your
+
+            everyday lifestyle.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================================
+
+         TOOLBAR
+
+    ========================================== -->
+
+    <div class="shop-toolbar">
+
+        <p
+
+            class="product-count"
+
+            id="productCount"
+
+        >
+
+            <strong>8</strong> Products
+
+        </p>
+
+
+
+        <div class="shop-tools">
+
+            <input
+
+                type="search"
+
+                class="shop-search"
+
+                id="searchInput"
+
+                placeholder="Search products..."
+
+                autocomplete="off"
+
+            >
+
+
+
+            <select
+
+                class="shop-sort"
+
+                id="sortSelect"
+
+            >
+
+                <option value="default">
+
+                    Sort By
+
+                </option>
+
+                <option value="price-low">
+
+                    Price: Low to High
+
+                </option>
+
+                <option value="price-high">
+
+                    Price: High to Low
+
+                </option>
+
+                <option value="name">
+
+                    Name: A to Z
+
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+
+         MAIN SHOP
+
+    ========================================== -->
+
+    <main class="shop-main">
+
+
+
+        <!-- =====================================
+
+             FILTERS
+
+        ====================================== -->
+
+        <aside class="filters">
+
+            <div style="
+
+                display:flex;
+
+                align-items:center;
+
+                justify-content:space-between;
+
+                gap:10px;
+
+            ">
+
+                <h2>
+
+                    Filters
+
+                </h2>
+
+                <button
+
+                    type="button"
+
+                    class="clear-filters"
+
+                    id="clearFilters"
+
+                >
+
+                    Clear All
+
+                </button>
+
+            </div>
+
+
+
+            <div class="filter-group">
+
+                <h3>
+
+                    Category
+
+                </h3>
+
+
+
+                <label class="filter-option">
+
+                    <input
+
+                        type="checkbox"
+
+                        value="shoes"
+
+                        class="category-filter"
+
+                    >
+
+                    Shoes
+
+                </label>
+
+
+
+                <label class="filter-option">
+
+                    <input
+
+                        type="checkbox"
+
+                        value="watches"
+
+                        class="category-filter"
+
+                    >
+
+                    Watches
+
+                </label>
+
+
+
+                <label class="filter-option">
+
+                    <input
+
+                        type="checkbox"
+
+                        value="bags"
+
+                        class="category-filter"
+
+                    >
+
+                    Bags
+
+                </label>
+
+
+
+                <label class="filter-option">
+
+                    <input
+
+                        type="checkbox"
+
+                        value="electronics"
+
+                        class="category-filter"
+
+                    >
+
+                    Electronics
+
+                </label>
+
+            </div>
+
+
+
+            <div class="filter-group">
+
+                <h3>
+
+                    Price Range
+
+                </h3>
+
+
+
+                <label class="filter-option">
+
+                    <input
+
+                        type="checkbox"
+
+                        value="under-1000"
+
+                        class="price-filter"
+
+                    >
+
+                    Under ₹1,000
+
+                </label>
+
+
+
+                <label class="filter-option">
+
+                    <input
+
+                        type="checkbox"
+
+                        value="1000-2000"
+
+                        class="price-filter"
+
+                    >
+
+                    ₹1,000 - ₹2,000
+
+                </label>
+
+
+
+                <label class="filter-option">
+
+                    <input
+
+                        type="checkbox"
+
+                        value="above-2000"
+
+                        class="price-filter"
+
+                    >
+
+                    Above ₹2,000
+
+                </label>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================
+
+             PRODUCTS
+
+        ====================================== -->
+
+        <section>
+
+            <div
+
+                id="productsGrid"
+
+                class="products-grid"
+
+            >
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================================
+
+         TOAST
+
+    ========================================== -->
+
+    <div
+
+        id="toast"
+
+        class="toast"
+
+    >
+
+        Added to cart
+
+    </div>
+
+
+
+    <!-- =========================================
+
+         FOOTER
+
+    ========================================== -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a
+
+                    href="index.html"
+
+                    class="logo"
+
+                >
+
+                    Shop<span>Ease</span>
+
+                </a>
+
+                <p>
+
+                    Your destination for fashion,
+
+                    lifestyle and everyday essentials.
+
+                </p>
+
+            </div>
+
+
+
+            <div>
+
+                <h3>
+
+                    Shop
+
+                </h3>
+
+                <a href="products.html">
+
+                    All Products
+
+                </a>
+
+                <a href="#">
+
+                    Men
+
+                </a>
+
+                <a href="#">
+
+                    Women
+
+                </a>
+
+                <a href="#">
+
+                    Accessories
+
+                </a>
+
+            </div>
+
+
+
+            <div>
+
+                <h3>
+
+                    Help
+
+                </h3>
+
+                <a href="#">
+
+                    Contact Us
+
+                </a>
+
+                <a href="#">
+
+                    Shipping
+
+                </a>
+
+                <a href="#">
+
+                    Returns
+
+                </a>
+
+                <a href="#">
+
+                    FAQs
+
+                </a>
+
+            </div>
+
+
+
+            <div>
+
+                <h3>
+
+                    Account
+
+                </h3>
+
+                <a href="login.html">
+
+                    Login
+
+                </a>
+
+                <a href="signup.html">
+
+                    Create Account
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="copyright">
+
+            © 2026 ShopEase · All Rights Reserved
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================
+
+         JAVASCRIPT
+
+    ========================================== -->
+
+    <script>
+        // =========================================================
+        // SHOP EASE - PRODUCTS + DATABASE CART
+        // =========================================================
+
+        const API_URL = "http://localhost:8090/api/products";
+        const CART_API_URL = "http://localhost:8090/api/cart";
+
+        let products = [];
+        let cart = [];
+
+        // =========================================================
+        // ELEMENTS
+        // =========================================================
+
+        const productsGrid = document.getElementById("productsGrid");
+        const cartCount = document.getElementById("cartCount");
+        const productCount = document.getElementById("productCount");
+        const searchInput = document.getElementById("searchInput");
+        const sortSelect = document.getElementById("sortSelect");
+        const toast = document.getElementById("toast");
+
+        // =========================================================
+        // HELPERS
+        // =========================================================
+
+        function normalizeProduct(p) {
+            return {
+                id: Number(p.id),
+                name: p.name || "Product",
+                category: String(p.category || "").trim().toLowerCase(),
+                categoryLabel: String(p.category || "").trim().toUpperCase(),
+                price: Number(p.price ?? 0),
+                oldPrice: Number(p.originalPrice ?? p.oldPrice ?? 0),
+                image: p.image || "images/placeholder.jpg",
+                description: p.description || "",
+                stock: Number(p.stock ?? 0),
+                rating: 5,
+                reviews: 0,
+                size: p.size || "Standard",
+                color: p.color || "Default"
+            };
+        }
+
+        function formatPrice(value) {
+            return "₹" + Number(value || 0).toLocaleString("en-IN");
+        }
+
+        function calculateDiscount(price, oldPrice) {
+            const current = Number(price || 0);
+            const original = Number(oldPrice || 0);
+
+            if (original <= current || original <= 0) {
+                return "";
+            }
+
+            return Math.round(((original - current) / original) * 100) + "% OFF";
+        }
+
+        function showToast(message) {
+            if (!toast) return;
+
+            toast.textContent = message;
+            toast.classList.add("show");
+
+            clearTimeout(window.shopEaseToastTimer);
+
+            window.shopEaseToastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 1800);
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce(
+                (total, item) => total + Number(item.quantity || 0),
+                0
+            );
+
+            if (cartCount) {
+                cartCount.textContent = count;
+            }
+        }
+
+        // =========================================================
+        // LOAD PRODUCTS
+        // =========================================================
+
+        async function loadProducts() {
+            productsGrid.innerHTML = `
+                <div class="empty-products">
+                    <h2>Loading products...</h2>
+                    <p>Please wait.</p>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "GET",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        "Products API returned HTTP " + response.status
+                    );
+                }
+
+                const data = await response.json();
+
+                if (!Array.isArray(data)) {
+                    throw new Error("Products API did not return an array.");
+                }
+
+                products = data.map(normalizeProduct);
+                renderProducts();
+
+            } catch (error) {
+                console.error("PRODUCT LOAD ERROR:", error);
+
+                products = [];
+
+                productsGrid.innerHTML = `
+                    <div class="empty-products">
+                        <h2>Could not load products</h2>
+                        <p>Make sure Spring Boot is running on port 8090.</p>
+                    </div>
+                `;
+
+                productCount.innerHTML = "<strong>0</strong> Products";
+            }
+        }
+
+        // =========================================================
+        // LOAD CART
+        // =========================================================
+
+        async function loadCart() {
+            const response = await fetch(CART_API_URL, {
+                method: "GET",
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                const text = await response.text();
+                throw new Error(
+                    "Cart GET failed: HTTP " +
+                    response.status +
+                    (text ? " - " + text : "")
+                );
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data)) {
+                throw new Error("Cart API did not return an array.");
+            }
+
+            cart = data;
+            updateCartCount();
+
+            return cart;
+        }
+
+        // =========================================================
+        // ADD TO CART
+        // =========================================================
+
+        async function addToCart(product) {
+            const productId = Number(product.id);
+
+            if (!Number.isFinite(productId) || productId <= 0) {
+                throw new Error("Invalid product ID.");
+            }
+
+            // Get the current database cart.
+            // If this fails, stop instead of creating inconsistent data.
+            await loadCart();
+
+            const size = String(product.size || "Standard");
+            const color = String(product.color || "Default");
+
+            const existing = cart.find(item =>
+                Number(item.productId) === productId &&
+                String(item.size || "Standard") === size &&
+                String(item.color || "Default") === color
+            );
+
+            // ---------------------------------------------------------
+            // EXISTING ITEM -> PUT
+            // ---------------------------------------------------------
+
+            if (existing) {
+                const newQuantity =
+                    Number(existing.quantity || 0) + 1;
+
+                const body = {
+                    productId: productId,
+                    name: product.name,
+                    price: Number(product.price || 0),
+                    image: product.image || "",
+                    quantity: newQuantity,
+                    size: size,
+                    color: color
+                };
+
+                const response = await fetch(
+                    `${CART_API_URL}/${existing.id}`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(body)
+                    }
+                );
+
+                if (!response.ok) {
+                    const text = await response.text();
+
+                    throw new Error(
+                        "Cart update failed: HTTP " +
+                        response.status +
+                        (text ? " - " + text : "")
+                    );
+                }
+
+            } else {
+                // -----------------------------------------------------
+                // NEW ITEM -> POST
+                // -----------------------------------------------------
+
+                const body = {
+                    productId: productId,
+                    name: product.name,
+                    price: Number(product.price || 0),
+                    image: product.image || "",
+                    quantity: 1,
+                    size: size,
+                    color: color
+                };
+
+                const response = await fetch(
+                    CART_API_URL,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(body)
+                    }
+                );
+
+                if (!response.ok) {
+                    const text = await response.text();
+
+                    throw new Error(
+                        "Cart insert failed: HTTP " +
+                        response.status +
+                        (text ? " - " + text : "")
+                    );
+                }
+            }
+
+            // Always read the saved database state.
+            await loadCart();
+
+            showToast(product.name + " added to cart");
+        }
+
+        // =========================================================
+        // PRODUCT CARD
+        // =========================================================
+
+        function createProductCard(product) {
+            const card = document.createElement("article");
+            card.className = "product-card";
+            card.dataset.productId = String(product.id);
+
+            const discount = calculateDiscount(
+                product.price,
+                product.oldPrice
+            );
+
+            const outOfStock = product.stock <= 0;
+
+            card.innerHTML = `
+                <div class="product-image-wrap">
+
+                    ${
+                        discount
+                            ? `
+                                <span class="sale-badge">
+                                    ${discount}
+                                </span>
+                            `
+                            : ""
+                    }
+
+                    <button
+                        type="button"
+                        class="wishlist-button"
+                        aria-label="Add to wishlist"
+                    >♡</button>
+
+                    <img
+                        src="${escapeHtml(product.image)}"
+                        alt="${escapeHtml(product.name)}"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='images/placeholder.jpg';"
+                    >
+                </div>
+
+                <div class="product-info">
+
+                    <p class="product-category">
+                        ${escapeHtml(product.categoryLabel)}
+                    </p>
+
+                    <h2 class="product-name">
+                        ${escapeHtml(product.name)}
+                    </h2>
+
+                    <div class="product-rating">
+                        ★★★★★
+                        <span>
+                            ${product.reviews ? `(${product.reviews})` : ""}
+                        </span>
+                    </div>
+
+                    <div class="product-price">
+
+                        <strong>
+                            ${formatPrice(product.price)}
+                        </strong>
+
+                        ${
+                            product.oldPrice > product.price
+                                ? `
+                                    <del>
+                                        ${formatPrice(product.oldPrice)}
+                                    </del>
+                                `
+                                : ""
+                        }
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="add-cart-button"
+                        ${outOfStock ? "disabled" : ""}
+                    >
+                        ${outOfStock ? "Out of Stock" : "Add To Cart"}
+                    </button>
+
+                </div>
+            `;
+
+            // ---------------------------------------------------------
+            // ADD TO CART BUTTON
+            // ---------------------------------------------------------
+
+            const addButton =
+                card.querySelector(".add-cart-button");
+
+            if (addButton && !outOfStock) {
+                addButton.addEventListener("click", async event => {
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    if (addButton.disabled) {
+                        return;
+                    }
+
+                    const originalText = addButton.textContent;
+
+                    addButton.disabled = true;
+                    addButton.textContent = "Adding...";
+
+                    try {
+                        await addToCart(product);
+
+                        addButton.classList.add("added");
+                        addButton.textContent = "Added ✓";
+
+                        setTimeout(() => {
+                            addButton.classList.remove("added");
+                            addButton.textContent = originalText;
+                            addButton.disabled = false;
+                        }, 1000);
+
+                    } catch (error) {
+                        console.error("ADD TO CART ERROR:", error);
+
+                        showToast(
+                            "Could not add to cart. Check console."
+                        );
+
+                        addButton.textContent = "Try Again";
+                        addButton.disabled = false;
+                    }
+                });
+            }
+
+            // ---------------------------------------------------------
+            // WISHLIST
+            // ---------------------------------------------------------
+
+            const wishlistButton =
+                card.querySelector(".wishlist-button");
+
+            wishlistButton.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                wishlistButton.classList.toggle("selected");
+
+                wishlistButton.textContent =
+                    wishlistButton.classList.contains("selected")
+                        ? "♥"
+                        : "♡";
+            });
+
+            // ---------------------------------------------------------
+            // PRODUCT DETAILS
+            // ---------------------------------------------------------
+
+            card.addEventListener("click", () => {
+                window.location.href =
+                    "product-details.html?id=" +
+                    encodeURIComponent(product.id);
+            });
+
+            return card;
+        }
+
+        // Escape dynamic values inserted into HTML.
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // =========================================================
+        // FILTER HELPERS
+        // =========================================================
+
+        function getSelectedCategories() {
+            return [
+                ...document.querySelectorAll(
+                    ".category-filter:checked"
+                )
+            ].map(input => input.value.toLowerCase());
+        }
+
+        function getSelectedPrices() {
+            return [
+                ...document.querySelectorAll(
+                    ".price-filter:checked"
+                )
+            ].map(input => input.value);
+        }
+
+        function matchesPriceFilter(price, filters) {
+            if (filters.length === 0) {
+                return true;
+            }
+
+            return filters.some(filter => {
+                if (filter === "under-1000") {
+                    return price < 1000;
+                }
+
+                if (filter === "1000-2000") {
+                    return price >= 1000 && price <= 2000;
+                }
+
+                if (filter === "above-2000") {
+                    return price > 2000;
+                }
+
+                return false;
+            });
+        }
+
+        // =========================================================
+        // RENDER PRODUCTS
+        // =========================================================
+
+        function renderProducts() {
+            const searchTerm =
+                searchInput.value.trim().toLowerCase();
+
+            const categories = getSelectedCategories();
+            const prices = getSelectedPrices();
+
+            let filtered = products.filter(product => {
+
+                const text =
+                    (
+                        product.name +
+                        " " +
+                        product.category +
+                        " " +
+                        product.description
+                    ).toLowerCase();
+
+                const matchesSearch =
+                    text.includes(searchTerm);
+
+                const matchesCategory =
+                    categories.length === 0 ||
+                    categories.includes(product.category);
+
+                const matchesPrice =
+                    matchesPriceFilter(product.price, prices);
+
+                return (
+                    matchesSearch &&
+                    matchesCategory &&
+                    matchesPrice
+                );
+            });
+
+            const sortValue = sortSelect.value;
+
+            if (sortValue === "price-low") {
+                filtered.sort(
+                    (a, b) => a.price - b.price
+                );
+            }
+
+            if (sortValue === "price-high") {
+                filtered.sort(
+                    (a, b) => b.price - a.price
+                );
+            }
+
+            if (sortValue === "name") {
+                filtered.sort(
+                    (a, b) =>
+                        a.name.localeCompare(b.name)
+                );
+            }
+
+            productsGrid.innerHTML = "";
+
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = `
+                    <div class="empty-products">
+                        <h2>No products found</h2>
+                        <p>
+                            Try another search or remove some filters.
+                        </p>
+                    </div>
+                `;
+            } else {
+                filtered.forEach(product => {
+                    productsGrid.appendChild(
+                        createProductCard(product)
+                    );
+                });
+            }
+
+            productCount.innerHTML =
+                `<strong>${filtered.length}</strong> Products`;
+        }
+
+        // =========================================================
+        // EVENTS
+        // =========================================================
+
+        searchInput.addEventListener(
+            "input",
+            renderProducts
+        );
+
+        sortSelect.addEventListener(
+            "change",
+            renderProducts
+        );
+
+        document
+            .querySelectorAll(".category-filter")
+            .forEach(input => {
+                input.addEventListener(
+                    "change",
+                    renderProducts
+                );
+            });
+
+        document
+            .querySelectorAll(".price-filter")
+            .forEach(input => {
+                input.addEventListener(
+                    "change",
+                    renderProducts
+                );
+            });
+
+        document
+            .getElementById("clearFilters")
+            .addEventListener("click", () => {
+
+                document
+                    .querySelectorAll(
+                        ".category-filter, .price-filter"
+                    )
+                    .forEach(input => {
+                        input.checked = false;
+                    });
+
+                searchInput.value = "";
+                sortSelect.value = "default";
+
+                renderProducts();
+            });
+
+        document
+            .getElementById("searchFocusButton")
+            .addEventListener("click", () => {
+
+                searchInput.focus();
+
+                searchInput.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            });
+
+        // =========================================================
+        // START
+        // =========================================================
+
+        async function initializeShop() {
+
+            // Products should load even if cart has a problem.
+            try {
+                await loadCart();
+            } catch (error) {
+                console.warn(
+                    "Initial cart load failed:",
+                    error
+                );
+
+                cart = [];
+                updateCartCount();
+            }
+
+            await loadProducts();
+        }
+
+        initializeShop();
+</script>
+
+</body>
+
+</html>

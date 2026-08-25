@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Login | ShopEase</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <style>
+
+        /* =========================================
+           ADMIN LOGIN PAGE
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #f5f5f5;
+        }
+
+
+        .admin-login-page {
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+        }
+
+
+        /* =========================================
+           LEFT SIDE
+        ========================================= */
+
+        .admin-visual {
+            position: relative;
+
+            min-height: 100vh;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #111,
+                    #252525
+                );
+
+            color: white;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: space-between;
+
+            padding: 50px;
+        }
+
+
+        .admin-visual::before {
+            content: "";
+
+            position: absolute;
+
+            width: 450px;
+
+            height: 450px;
+
+            border-radius: 50%;
+
+            border: 1px solid
+                rgba(255,255,255,0.15);
+
+            top: 12%;
+
+            right: -150px;
+        }
+
+
+        .admin-visual::after {
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            border: 1px solid
+                rgba(255,255,255,0.1);
+
+            bottom: -100px;
+
+            left: -80px;
+        }
+
+
+        .admin-logo {
+            position: relative;
+
+            z-index: 2;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            letter-spacing: -1px;
+        }
+
+
+        .admin-logo span {
+            color: #e63946;
+        }
+
+
+        .admin-visual-content {
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 500px;
+        }
+
+
+        .admin-label {
+            color: #e63946;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .admin-visual-content h1 {
+            font-size: clamp(
+                42px,
+                5vw,
+                68px
+            );
+
+            line-height: 1;
+
+            letter-spacing: -3px;
+
+            margin: 0 0 25px;
+        }
+
+
+        .admin-visual-content p {
+            color: #aaa;
+
+            font-size: 14px;
+
+            line-height: 1.8;
+
+            max-width: 430px;
+        }
+
+
+        .admin-features {
+            position: relative;
+
+            z-index: 2;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            max-width: 520px;
+        }
+
+
+        .admin-feature {
+            padding: 18px;
+
+            border: 1px solid
+                rgba(255,255,255,0.1);
+
+            border-radius: 6px;
+
+            background:
+                rgba(255,255,255,0.04);
+        }
+
+
+        .admin-feature strong {
+            display: block;
+
+            font-size: 11px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .admin-feature span {
+            color: #888;
+
+            font-size: 9px;
+
+            line-height: 1.4;
+        }
+
+
+        /* =========================================
+           RIGHT LOGIN SIDE
+        ========================================= */
+
+        .admin-form-side {
+            background: #fff;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 40px;
+        }
+
+
+        .admin-login-box {
+            width: 100%;
+
+            max-width: 430px;
+        }
+
+
+        .admin-back {
+            display: inline-block;
+
+            color: #777;
+
+            text-decoration: none;
+
+            font-size: 11px;
+
+            margin-bottom: 50px;
+
+            transition: color 0.2s ease;
+        }
+
+
+        .admin-back:hover {
+            color: #e63946;
+        }
+
+
+        .admin-heading {
+            margin-bottom: 35px;
+        }
+
+
+        .admin-heading small {
+            display: block;
+
+            color: #e63946;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .admin-heading h2 {
+            margin: 0 0 10px;
+
+            color: #111;
+
+            font-size: 34px;
+
+            letter-spacing: -1px;
+        }
+
+
+        .admin-heading p {
+            color: #888;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            margin: 0;
+        }
+
+
+        /* =========================================
+           FORM
+        ========================================= */
+
+        .admin-form {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+
+        .admin-field {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        .admin-field label {
+            color: #333;
+
+            font-size: 11px;
+
+            font-weight: bold;
+        }
+
+
+        .admin-field input {
+            width: 100%;
+
+            height: 50px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 4px;
+
+            padding: 0 15px;
+
+            outline: none;
+
+            font-size: 13px;
+
+            transition:
+                border 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+
+        .admin-field input:focus {
+            border-color: #111;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(0,0,0,0.05);
+        }
+
+
+        .password-wrapper {
+            position: relative;
+        }
+
+
+        .password-wrapper input {
+            padding-right: 70px;
+        }
+
+
+        .show-password {
+            position: absolute;
+
+            right: 12px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: none;
+
+            color: #777;
+
+            font-size: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================
+           REMEMBER / FORGOT
+        ========================================= */
+
+        .admin-options {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .admin-remember {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #666;
+
+            font-size: 11px;
+
+            cursor: pointer;
+        }
+
+
+        .admin-remember input {
+            accent-color: #111;
+        }
+
+
+        .admin-forgot {
+            color: #e63946;
+
+            text-decoration: none;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================================
+           LOGIN BUTTON
+        ========================================= */
+
+        .admin-login-button {
+            width: 100%;
+
+            height: 52px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background: #111;
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition:
+                background 0.25s ease,
+                transform 0.25s ease;
+        }
+
+
+        .admin-login-button:hover {
+            background: #e63946;
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* =========================================
+           SECURITY
+        ========================================= */
+
+        .admin-security {
+            margin-top: 25px;
+
+            padding: 15px;
+
+            border-radius: 5px;
+
+            background: #f7f7f7;
+
+            display: flex;
+
+            gap: 12px;
+
+            align-items: flex-start;
+        }
+
+
+        .admin-security-icon {
+            font-size: 18px;
+        }
+
+
+        .admin-security strong {
+            display: block;
+
+            color: #333;
+
+            font-size: 10px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .admin-security p {
+            color: #888;
+
+            font-size: 9px;
+
+            line-height: 1.5;
+
+            margin: 0;
+        }
+
+
+        .admin-error {
+            display: none;
+
+            padding: 12px;
+
+            border-radius: 4px;
+
+            background: #fff0f0;
+
+            color: #d62828;
+
+            font-size: 11px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .admin-demo {
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top: 1px solid #eee;
+
+            text-align: center;
+
+            color: #aaa;
+
+            font-size: 10px;
+
+            line-height: 1.6;
+        }
+
+
+        .admin-demo strong {
+            color: #555;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 850px) {
+
+            .admin-login-page {
+                grid-template-columns: 1fr;
+            }
+
+
+            .admin-visual {
+                min-height: 400px;
+
+                padding: 35px;
+            }
+
+
+            .admin-visual-content h1 {
+                font-size: 45px;
+            }
+
+
+            .admin-features {
+                display: none;
+            }
+
+
+            .admin-form-side {
+                min-height: auto;
+
+                padding: 50px 25px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .admin-visual {
+                min-height: 320px;
+
+                padding: 25px;
+            }
+
+
+            .admin-visual-content h1 {
+                font-size: 38px;
+            }
+
+
+            .admin-form-side {
+                padding: 40px 20px;
+            }
+
+
+            .admin-heading h2 {
+                font-size: 29px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="admin-login-page">
+
+
+        <!-- =====================================
+             LEFT VISUAL
+        ====================================== -->
+
+        <section class="admin-visual">
+
+
+            <a
+                href="index.html"
+                class="admin-logo"
+            >
+                Shop<span>Ease</span>
+            </a>
+
+
+            <div class="admin-visual-content">
+
+                <p class="admin-label">
+                    ADMINISTRATION
+                </p>
+
+
+                <h1>
+                    Manage your store.
+                </h1>
+
+
+                <p>
+                    Control products, orders,
+                    customers and sales from
+                    one powerful dashboard.
+                </p>
+
+            </div>
+
+
+            <div class="admin-features">
+
+
+                <div class="admin-feature">
+
+                    <strong>
+                        PRODUCTS
+                    </strong>
+
+                    <span>
+                        Manage your store
+                        inventory.
+                    </span>
+
+                </div>
+
+
+                <div class="admin-feature">
+
+                    <strong>
+                        ORDERS
+                    </strong>
+
+                    <span>
+                        Track and manage
+                        customer orders.
+                    </span>
+
+                </div>
+
+
+                <div class="admin-feature">
+
+                    <strong>
+                        ANALYTICS
+                    </strong>
+
+                    <span>
+                        Monitor your store
+                        performance.
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             RIGHT LOGIN
+        ====================================== -->
+
+        <section class="admin-form-side">
+
+
+            <div class="admin-login-box">
+
+
+                <a
+                    href="index.html"
+                    class="admin-back"
+                >
+                    ← Back to ShopEase Store
+                </a>
+
+
+                <div class="admin-heading">
+
+                    <small>
+                        ADMIN PORTAL
+                    </small>
+
+                    <h2>
+                        Welcome back
+                    </h2>
+
+                    <p>
+                        Sign in to access your
+                        ShopEase administration
+                        dashboard.
+                    </p>
+
+                </div>
+
+
+
+                <!-- LOGIN FORM -->
+
+                <form
+                    class="admin-form"
+                    id="adminLoginForm"
+                >
+
+
+                    <div class="admin-field">
+
+                        <label for="adminEmail">
+                            ADMIN EMAIL
+                        </label>
+
+                        <input
+                            type="email"
+                            id="adminEmail"
+                            placeholder="admin@shopease.com"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="admin-field">
+
+                        <label for="adminPassword">
+                            PASSWORD
+                        </label>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="adminPassword"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+
+                            <button
+                                type="button"
+                                class="show-password"
+                                id="showPassword"
+                            >
+                                SHOW
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="admin-options">
+
+
+                        <label class="admin-remember">
+
+                            <input
+                                type="checkbox"
+                                id="rememberAdmin"
+                            >
+
+                            Remember me
+
+                        </label>
+
+
+                        <a
+                            href="#"
+                            class="admin-forgot"
+                            id="forgotPassword"
+                        >
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+
+                    <div
+                        class="admin-error"
+                        id="adminError"
+                    >
+                        Invalid admin email or password.
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="admin-login-button"
+                    >
+                        Sign In To Dashboard
+                    </button>
+
+
+                </form>
+
+
+
+                <!-- SECURITY -->
+
+                <div class="admin-security">
+
+                    <span class="admin-security-icon">
+                        🔒
+                    </span>
+
+
+                    <div>
+
+                        <strong>
+                            SECURE ADMIN ACCESS
+                        </strong>
+
+                        <p>
+                            This area is restricted
+                            to authorized ShopEase
+                            administrators.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DEMO LOGIN -->
+
+                <div class="admin-demo">
+
+                    <strong>
+                        Demo credentials
+                    </strong>
+
+                    <br>
+
+                    Email:
+                    admin@shopease.com
+
+                    <br>
+
+                    Password:
+                    admin123
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        // =========================================
+        // GET ELEMENTS
+        // =========================================
+
+        const adminLoginForm =
+            document.getElementById(
+                "adminLoginForm"
+            );
+
+
+        const adminEmail =
+            document.getElementById(
+                "adminEmail"
+            );
+
+
+        const adminPassword =
+            document.getElementById(
+                "adminPassword"
+            );
+
+
+        const adminError =
+            document.getElementById(
+                "adminError"
+            );
+
+
+        const showPassword =
+            document.getElementById(
+                "showPassword"
+            );
+
+
+        // =========================================
+        // SHOW / HIDE PASSWORD
+        // =========================================
+
+        showPassword.addEventListener(
+            "click",
+            function() {
+
+
+                if (
+                    adminPassword.type ===
+                    "password"
+                ) {
+
+                    adminPassword.type =
+                        "text";
+
+                    showPassword.textContent =
+                        "HIDE";
+
+                }
+                else {
+
+                    adminPassword.type =
+                        "password";
+
+                    showPassword.textContent =
+                        "SHOW";
+
+                }
+
+            }
+        );
+
+
+
+        // =========================================
+        // ADMIN LOGIN
+        // =========================================
+
+        adminLoginForm.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    adminEmail.value.trim();
+
+
+                const password =
+                    adminPassword.value.trim();
+
+
+
+                // DEMO LOGIN
+                //
+                // Later this will be replaced
+                // by Java + SQL authentication.
+
+                if (
+                    email ===
+                    "admin@shopease.com"
+                    &&
+                    password ===
+                    "admin123"
+                ) {
+
+
+                    // Save login state
+
+                    localStorage.setItem(
+                        "shopEaseAdmin",
+                        "true"
+                    );
+
+
+                    // Go to dashboard
+
+                    window.location.href =
+                        "admin-dashboard.html";
+
+                }
+                else {
+
+
+                    adminError.style.display =
+                        "block";
+
+
+                    adminPassword.value =
+                        "";
+
+
+                    adminPassword.focus();
+
+                }
+
+            }
+        );
+
+
+
+        // =========================================
+        // FORGOT PASSWORD
+        // =========================================
+
+        document
+            .getElementById(
+                "forgotPassword"
+            )
+            .addEventListener(
+                "click",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    alert(
+                        "Password recovery will be connected to the Java backend later."
+                    );
+
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>

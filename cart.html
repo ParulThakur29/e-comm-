@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | ShopEase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+        <p>🔥 Summer Sale — Up to 50% Off</p>
+        <a href="products.html">Continue Shopping →</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">Shop<span>Ease</span></a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Accessories</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="icon-button" type="button">🔍</button>
+            <button class="icon-button" type="button">♡</button>
+
+            <a href="cart.html" class="icon-button cart-icon">
+                🛒 <span id="navCartCount">0</span>
+            </a>
+
+            <a href="login.html" class="login-link">Login</a>
+        </div>
+    </header>
+
+    <!-- CART HEADER -->
+    <section class="cart-header">
+        <p>SHOPPING BAG</p>
+        <h1>Your Cart</h1>
+        <span>Review your items before checkout.</span>
+    </section>
+
+    <!-- CART CONTENT -->
+    <main class="cart-layout">
+
+        <!-- CART ITEMS -->
+        <section class="cart-items-section">
+
+            <div class="cart-section-heading">
+                <h2>Shopping Cart</h2>
+                <span id="cartItemCount">0 items</span>
+            </div>
+
+            <div id="cartItems" class="cart-items"></div>
+
+            <div id="emptyCart" class="empty-cart" style="display:none;">
+                <div class="empty-cart-icon">🛒</div>
+                <h2>Your cart is empty</h2>
+                <p>Looks like you haven't added anything yet.</p>
+                <a href="products.html" class="continue-shopping">Start Shopping</a>
+            </div>
+
+        </section>
+
+        <!-- ORDER SUMMARY -->
+        <aside class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Discount</span>
+                <strong class="discount-text" id="discount">- ₹0</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Shipping</span>
+                <strong id="shipping">FREE</strong>
+            </div>
+
+            <div class="summary-line"></div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <strong id="total">₹0</strong>
+            </div>
+
+            <button
+                type="button"
+                class="checkout-button"
+                id="checkoutButton">
+                Proceed To Checkout
+            </button>
+
+            <a href="products.html" class="continue-shopping-link">
+                ← Continue Shopping
+            </a>
+
+            <div class="cart-security">
+                <div>🔒</div>
+                <p>
+                    Secure checkout<br>
+                    Your payment information is protected.
+                </p>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">Shop<span>Ease</span></a>
+                <p>Your destination for fashion, lifestyle and everyday essentials.</p>
+            </div>
+
+            <div>
+                <h3>Shop</h3>
+                <a href="products.html">All Products</a>
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">Accessories</a>
+            </div>
+
+            <div>
+                <h3>Help</h3>
+                <a href="#">Contact Us</a>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+                <a href="#">FAQs</a>
+            </div>
+
+            <div>
+                <h3>Account</h3>
+                <a href="login.html">Login</a>
+                <a href="signup.html">Create Account</a>
+                <a href="#">Orders</a>
+                <a href="#">Wishlist</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 ShopEase · All Rights Reserved
+        </div>
+    </footer>
+
+    <script>
+        // =========================================
+        // SHOP EASE CART API
+        // =========================================
+
+        const API_URL = "http://localhost:8090/api/cart";
+
+        let cart = [];
+
+        const cartItems = document.getElementById("cartItems");
+        const emptyCart = document.getElementById("emptyCart");
+        const subtotalElement = document.getElementById("subtotal");
+        const discountElement = document.getElementById("discount");
+        const totalElement = document.getElementById("total");
+        const cartItemCount = document.getElementById("cartItemCount");
+        const navCartCount = document.getElementById("navCartCount");
+        const checkoutButton = document.getElementById("checkoutButton");
+
+        // =========================================
+        // PRICE FORMAT
+        // =========================================
+
+        function formatPrice(price) {
+            return "₹" + Number(price || 0).toLocaleString("en-IN");
+        }
+
+        // =========================================
+        // IMAGE PATH
+        // =========================================
+
+        function getImagePath(image) {
+            if (!image) {
+                return "images/placeholder.jpg";
+            }
+
+            if (
+                image.startsWith("http://") ||
+                image.startsWith("https://") ||
+                image.startsWith("/")
+            ) {
+                return image;
+            }
+
+            return image.startsWith("images/")
+                ? image
+                : "images/" + image;
+        }
+
+        // =========================================
+        // LOAD CART FROM SPRING BOOT / MYSQL
+        // =========================================
+
+        async function loadCart() {
+            try {
+                const response = await fetch(API_URL);
+
+                if (!response.ok) {
+                    throw new Error("Failed to load cart");
+                }
+
+                const data = await response.json();
+
+                cart = Array.isArray(data) ? data : [];
+
+                renderCart();
+
+            } catch (error) {
+                console.error("Cart loading error:", error);
+
+                cart = [];
+                renderCart();
+
+                alert(
+                    "Unable to load cart. Make sure Spring Boot is running on port 8090."
+                );
+            }
+        }
+
+        // =========================================
+        // UPDATE CART ITEM
+        // =========================================
+
+        async function updateCartItem(item) {
+            try {
+                const response = await fetch(
+                    `${API_URL}/${item.id}`,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(item)
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to update cart item");
+                }
+
+                const updatedItem = await response.json();
+
+                const index = cart.findIndex(
+                    cartItem => Number(cartItem.id) === Number(item.id)
+                );
+
+                if (index !== -1) {
+                    cart[index] = updatedItem;
+                }
+
+                renderCart();
+
+            } catch (error) {
+                console.error("Cart update error:", error);
+                alert("Unable to update cart item.");
+                await loadCart();
+            }
+        }
+
+        // =========================================
+        // DELETE CART ITEM
+        // =========================================
+
+        async function deleteCartItem(id) {
+            try {
+                const response = await fetch(
+                    `${API_URL}/${id}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                if (!response.ok && response.status !== 204) {
+                    throw new Error("Failed to delete cart item");
+                }
+
+                cart = cart.filter(
+                    item => Number(item.id) !== Number(id)
+                );
+
+                renderCart();
+
+            } catch (error) {
+                console.error("Cart delete error:", error);
+                alert("Unable to remove this item.");
+                await loadCart();
+            }
+        }
+
+        // =========================================
+        // RENDER CART
+        // =========================================
+
+        function renderCart() {
+
+            cartItems.innerHTML = "";
+
+            if (cart.length === 0) {
+                emptyCart.style.display = "block";
+                cartItems.style.display = "none";
+            } else {
+                emptyCart.style.display = "none";
+                cartItems.style.display = "block";
+            }
+
+            let subtotal = 0;
+            let totalQuantity = 0;
+
+            cart.forEach(item => {
+
+                const price = Number(item.price || 0);
+                const quantity = Math.max(
+                    1,
+                    Number(item.quantity || 1)
+                );
+
+                subtotal += price * quantity;
+                totalQuantity += quantity;
+
+                const cartItem = document.createElement("article");
+                cartItem.className = "cart-item";
+
+                const imagePath = getImagePath(item.image);
+
+                cartItem.innerHTML = `
+                    <div class="cart-product-image">
+                        <img
+                            src="${imagePath}"
+                            alt="${item.name || "Product"}"
+                            onerror="this.style.display='none'"
+                        >
+                    </div>
+
+                    <div class="cart-product-info">
+
+                        <p>
+                            ${item.size ? "Size: " + item.size : ""}
+                            ${item.size && item.color ? " · " : ""}
+                            ${item.color ? "Color: " + item.color : ""}
+                        </p>
+
+                        <h3>${item.name || "Product"}</h3>
+
+                        <strong>${formatPrice(price)}</strong>
+
+                        <button
+                            class="remove-item"
+                            data-id="${item.id}"
+                            type="button">
+                            Remove
+                        </button>
+
+                    </div>
+
+                    <div class="cart-quantity">
+
+                        <button
+                            class="quantity-minus"
+                            data-id="${item.id}"
+                            type="button">
+                            −
+                        </button>
+
+                        <span>${quantity}</span>
+
+                        <button
+                            class="quantity-plus"
+                            data-id="${item.id}"
+                            type="button">
+                            +
+                        </button>
+
+                    </div>
+
+                    <div class="cart-item-total">
+                        ${formatPrice(price * quantity)}
+                    </div>
+                `;
+
+                cartItems.appendChild(cartItem);
+            });
+
+            // =========================================
+            // DISCOUNT
+            // =========================================
+
+            let discount = 0;
+
+            if (subtotal >= 3000) {
+                discount = Math.round(subtotal * 0.10);
+            }
+
+            // =========================================
+            // TOTAL
+            // =========================================
+
+            const total = subtotal - discount;
+
+            // =========================================
+            // UPDATE SUMMARY
+            // =========================================
+
+            subtotalElement.textContent = formatPrice(subtotal);
+            discountElement.textContent = "- " + formatPrice(discount);
+            totalElement.textContent = formatPrice(total);
+
+            cartItemCount.textContent =
+                totalQuantity +
+                (totalQuantity === 1 ? " item" : " items");
+
+            navCartCount.textContent = totalQuantity;
+
+            // =========================================
+            // PLUS BUTTONS
+            // =========================================
+
+            document.querySelectorAll(".quantity-plus").forEach(button => {
+
+                button.addEventListener("click", async () => {
+
+                    const id = Number(button.dataset.id);
+
+                    const item = cart.find(
+                        cartItem =>
+                            Number(cartItem.id) === id
+                    );
+
+                    if (!item) return;
+
+                    item.quantity =
+                        Number(item.quantity || 1) + 1;
+
+                    await updateCartItem(item);
+                });
+            });
+
+            // =========================================
+            // MINUS BUTTONS
+            // =========================================
+
+            document.querySelectorAll(".quantity-minus").forEach(button => {
+
+                button.addEventListener("click", async () => {
+
+                    const id = Number(button.dataset.id);
+
+                    const item = cart.find(
+                        cartItem =>
+                            Number(cartItem.id) === id
+                    );
+
+                    if (!item) return;
+
+                    if (Number(item.quantity || 1) > 1) {
+
+                        item.quantity--;
+
+                        await updateCartItem(item);
+
+                    } else {
+
+                        await deleteCartItem(item.id);
+                    }
+                });
+            });
+
+            // =========================================
+            // REMOVE BUTTONS
+            // =========================================
+
+            document.querySelectorAll(".remove-item").forEach(button => {
+
+                button.addEventListener("click", async () => {
+
+                    const id = Number(button.dataset.id);
+
+                    await deleteCartItem(id);
+                });
+            });
+        }
+
+        // =========================================
+        // CHECKOUT
+        // =========================================
+
+        checkoutButton.addEventListener("click", () => {
+
+            if (cart.length === 0) {
+                alert("Your cart is empty.");
+                return;
+            }
+
+            window.location.href = "checkout.html";
+        });
+
+        // =========================================
+        // START
+        // =========================================
+
+        loadCart();
+    </script>
+
+</body>
+</html>

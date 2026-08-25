@@ -1,0 +1,8 @@
+.DS_Store
+.vscode/
+backend/target/
+*.class
+.idea/
+*.iml
+.env
+*.log
